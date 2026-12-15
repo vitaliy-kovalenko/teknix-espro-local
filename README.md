@@ -61,23 +61,38 @@ If you can already reach the boiler's web UI on your LAN (for example because yo
 - The **MQTT integration** configured in HA, connected to the same broker as the boiler
 - **The boiler itself already connected to your local MQTT broker** — see the prerequisite section above
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### Via HACS (custom repository)
+### Via Home Assistant Marketplace (recommended, HA 2026.11+)
 
-1. Open HACS in Home Assistant.
+Click the button below to open this repository directly in your Home Assistant Marketplace:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vitaliy-kovalenko&repository=teknix-espro-local&category=integration)
+
+Or add it manually:
+
+1. In Home Assistant, go to **Settings → Marketplace** (if it's your first time, accept the community content warning).
 2. Click the 3-dot menu in the top-right → **Custom repositories**.
-3. Repository: `https://github.com/vitaliy-kovalenko/teknix-espro-local`, Type: **Integration**, click Add.
-4. Find "Teknix ESPRO Boiler Local" in the HACS integration list and click Download.
+3. Repository: `https://github.com/vitaliy-kovalenko/teknix-espro-local`, Type: **Integration**, click **Add**.
+4. Open **Teknix ESPRO Boiler Local** in the Marketplace and click **Install**.
 5. Restart Home Assistant.
-6. Settings → **Devices & Services** → **Add Integration** → search for "Teknix ESPRO Boiler Local".
-7. Enter your Tasmota topic (see next section).
+6. Go to **Settings → Devices & Services → Add Integration** → search for **Teknix ESPRO Boiler Local**, then enter your Tasmota topic (see below).
+
+*(On Home Assistant versions earlier than 2026.11, use the same repository URL and type in standalone **HACS → Custom repositories**.)*
 
 ### Manual
 
 1. Copy `custom_components/teknix_espro_local/` into your HA `config/custom_components/` directory.
 2. Restart Home Assistant.
 3. Settings → **Devices & Services** → **Add Integration** → "Teknix ESPRO Boiler Local".
+<!-- ha-marketplace:exclude-end -->
+
+## Setup
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=teknix_espro_local)
+
+Once the boiler is already on your local MQTT broker (see the Prerequisite section above) and the integration is installed, add it via the button above or **Settings → Devices & Services → Add Integration → Teknix ESPRO Boiler Local**.
 
 ### ⚠️ Finding your Tasmota topic
 
@@ -98,9 +113,9 @@ To find it:
 
 The plugin builds `stat/<topic>/serial` and `cmnd/<topic>/...` internally. If you enter a wrong topic, the integration will load but no state updates will arrive and commands will be silently ignored.
 
-## Setup
+### What the integration configures automatically
 
-Once the boiler is already on your local MQTT broker (see the Prerequisite section above), the integration handles everything else. During setup it sends the following commands to the Tasmota module via MQTT and enables them:
+During setup it sends the following commands to the Tasmota module via MQTT and enables them:
 
 - `SerialDelimiter 82` — needed so the INFO frame arrives intact
 - `SerialLog 0` — prevents Tasmota debug output from polluting the MCU serial line

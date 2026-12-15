@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.1.3] — 2026-12-15
+
+### Changed
+- **Home Assistant Marketplace support (HA 2026.11+)**:
+  - Added official Marketplace/catalog categories (`climate.thermostats_heating`, `climate.water_heaters`) to `manifest.json`.
+  - Updated `README.md` with native **Settings → Marketplace** install steps, one-click My Home Assistant `marketplace_repository` and `config_flow_start` badges, and `ha-marketplace:exclude` markers to keep the in-app Marketplace view clean.
+  - Updated `.github/workflows/validate.yml` labels and added `workflow_dispatch`.
+
+### Removed
+- Removed obsolete `info.md` (superseded by `README.md` with `ha-marketplace:exclude` markers).
+
 ## [0.1.2] — 2026-10-22
 
 ### Added
